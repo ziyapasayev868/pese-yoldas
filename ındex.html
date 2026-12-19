@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peşə Yoldaş — Müəllim və Tələbə Köməkçisi</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1rem; line-height: 1.15; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Segmented Role Switcher */
+    .role-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .role-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .role-btn[data-role="student"].active {
+      background: var(--teal);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Notice Banner */
+    .notice {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .notice.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .notice.ok { background: var(--green-bg); color: var(--green); border-color: #86efac; }
+    .notice.warn { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .notice.err { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 800; }
+    .hero p { margin: 0; color: rgba(255, 255, 255, 0.9); max-width: 780px; font-size: 0.96rem; }
+
+    /* Role Cards on Başlanğıc */
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .role-card {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .role-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .role-card.active.teacher { border-color: var(--primary); background: var(--primary-soft); }
+    .role-card.active.student { border-color: var(--teal); background: var(--teal-soft); }
+    .role-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .role-card-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .role-card-desc { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+
+    /* Group Workspace Panels */
+    .group-panel {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .group-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    .group-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .group-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .group-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-title { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .card-desc { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .quick-title { font-weight: 800; font-size: 1rem; color: var(--text); }
+    .quick-desc { font-size: 0.84rem; color: var(--muted); }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .badge-indigo { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-soft.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+
+    /* Inputs */
+    .label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .input:focus { outline: 2px solid rgba(79, 70, 229, 0.25); border-color: var(--primary); }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    /* Answer Key Grid */
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 10px;
+    }
+    .key-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-2);
+    }
+    .key-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .opt-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .opt-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 0;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .opt-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--primary);
+      background: var(--primary-soft);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone.dragover { background: #e0e7ff; transform: scale(0.995); }
+
+    /* Batch Sheet Cards */
+    .sheet-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface-2);
+      margin-top: 12px;
+    }
+    .sheet-card.amber-flag { border-color: #f59e0b; background: #fffbeb; }
+    .sheet-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sheet-fields {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .marks-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mark-chip {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mark-chip.warn { border-color: #f59e0b; background: var(--amber-bg); color: var(--amber); font-weight: 800; }
+    .mark-chip select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Quiz Cards */
+    .quiz-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+    }
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); text-align: left; white-space: nowrap; }
+    th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
+
+    /* Printable OMR Sheet */
+    .omr-print-area {
+      border: 2px solid #0f172a;
+      border-radius: 12px;
+      padding: 18px;
+      background: #fff;
+      margin-top: 12px;
+    }
+    .omr-header-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .omr-box { border: 1px solid #0f172a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; font-weight: 700; }
+    .omr-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 18px; }
+    .omr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 5px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .omr-bubbles { display: flex; gap: 6px; }
+    .omr-bubble {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid #0f172a;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+    }
+
+    @media print {
+      .topbar, .no-print, .view:not(#view-ksq) { display: none !important; }
+      .container { padding: 0; max-width: 100%; }
+      .card, .omr-print-area { box-shadow: none; border-color: #000; }
+    }
+
+    @media (max-width: 860px) {
+      .grid-4, .grid-3, .grid-2, .role-cards, .sheet-fields, .omr-header-boxes, .omr-rows {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" id="brandHomeLink" class="brand" aria-label="Başlanğıc səhifəsinə qayıt">
+        <div class="brand-logo">PY</div>
+        <div>
+          <div class="brand-title">Peşə Yoldaş</div>
+          <div class="brand-sub">Müəllim və Tələbə Köməkçisi</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Əsas bölmələr">
+        <button type="button" class="nav-btn active" data-view="view-home" data-roles="teacher,student">Başlanğıc</button>
+        <button type="button" class="nav-btn" data-view="view-ksq" data-roles="teacher">KSQ Yoxla</button>
+        <button type="button" class="nav-btn" data-view="view-videos" data-roles="teacher,student">Təlim Videoları</button>
+        <button type="button" class="nav-btn" data-view="view-student-tools" data-roles="student" style="display:none;">Dərs Cədvəli / Özünü Yoxla</button>
+        <button type="button" class="nav-btn" data-view="view-scale" data-roles="teacher">Şkala Ayarları</button>
+        <button type="button" class="nav-btn" data-view="view-journal" data-roles="teacher">Jurnal</button>
+      </nav>
+
+      <div class="role-switch" role="group" aria-label="İstifadəçi rolu">
+        <button type="button" class="role-btn active" data-role="teacher">Müəllim</button>
+        <button type="button" class="role-btn" data-role="student">Tələbə</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noticeBanner" class="notice" role="status" aria-live="polite">
+      <span id="noticeText"></span>
+      <button type="button" id="btnCloseNotice" class="btn btn-soft btn-sm">Bağla</button>
+    </div>
+
+    <!-- 1. BAŞLANĞIC -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-badge">● Oflayn / API-siz • Deterministik Canvas OMR • LocalStorage</div>
+        <h1>Peşə Yoldaş — Müəllim və Tələbə Köməkçisi</h1>
+        <p id="heroSubtitle">
+          KSQ vərəqlərini toplu şəkildə oflayn skan edin, nəticələri avtomatik jurnala yazın, qiymətləndirmə şkalasını tənzimləyin və 11 ixtisas üzrə təlim videolarını birbaşa izləyin.
+        </p>
+      </div>
+
+      <div class="role-cards" aria-label="Rol seçimi">
+        <button type="button" class="role-card teacher active" data-role-card="teacher">
+          <div class="role-card-icon" style="background:#e0e7ff;color:#4f46e5;">👨‍🏫</div>
+          <div>
+            <div class="role-card-title">Müəllim Rejimi</div>
+            <div class="role-card-desc">Tam giriş: KSQ Skaneri (1–20 sual), cavab açarı, Şkala Ayarları, Jurnal və video keçidlərinin idarə edilməsi.</div>
+          </div>
+        </button>
+        <button type="button" class="role-card student" data-role-card="student">
+          <div class="role-card-icon" style="background:#ccfbf1;color:#0f766e;">🎓</div>
+          <div>
+            <div class="role-card-title">Tələbə Rejimi</div>
+            <div class="role-card-desc">Təhlükəsiz görünüş: Təlim Videoları, Dərs Cədvəli və Özünü Yoxla bölməsi. Cavab açarı və jurnal gizlidir.</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Teacher Group Creation & Code Generator -->
+      <div id="teacherGroupPanel" class="group-panel" data-roles="teacher">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-indigo">Müəllim Qrup İdarəetməsi</span>
+            <h2 class="card-title" style="margin-top:6px;">Qrup Yarat və Kod Al</h2>
+            <p class="card-desc">Ad Soyadınızı yazın, 11 ixtisasdan birini seçin və tələbələrin qoşulması üçün unikal qrup kodu yaradın.</p>
+          </div>
+          <div id="teacherActiveGroupBadge" class="group-code-pill" style="display:none;"></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label for="teacherNameInput" class="label">Müəllim — Ad, Soyad *</label>
+            <input type="text" id="teacherNameInput" class="input" placeholder="Məs: Aysel Məmmədova" />
+          </div>
+          <div>
+            <label for="teacherSpecialtySelect" class="label">İxtisas (11 qrup)</label>
+            <select id="teacherSpecialtySelect" class="input"></select>
+          </div>
+          <div>
+            <label for="teacherCustomGroupInput" class="label">Əlavə Qrup Adı / Etiketi (opsional)</label>
+            <input type="text" id="teacherCustomGroupInput" class="input" placeholder="Məs: 21A Qrupu" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" id="btnCreateGroupCode" class="btn btn-primary">Qrup Yarat və Kod Al</button>
+          <button type="button" id="btnSaveTeacherProfile" class="btn btn-soft btn-sm">Müəllim Adını Saxla</button>
+        </div>
+
+        <div id="teacherGroupsList" class="group-list"></div>
+        <div id="teacherRosterBox" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- Student Join Group Panel -->
+      <div id="studentGroupPanel" class="group-panel" data-roles="student" style="display:none;">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-teal">Tələbə Qrupa Qoşulma</span>
+            <h2 class="card-title" style="margin-top:6px;">Ad Soyad və Qrup Kodu ilə Daxil Ol</h2>
+            <p class="card-desc">Müəllimin verdiyi qrup kodunu daxil edərək ixtisasınıza uyğun təlim videoları və cədvələ qoşulun.</p>
+          </div>
+          <div id="studentJoinedBadge" class="badge badge-green" style="display:none;"></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div>
+            <label for="studentNameInput" class="label">Ad, Soyad *</label>
+            <input type="text" id="studentNameInput" class="input" placeholder="Məs: Murad Əliyev" />
+          </div>
+          <div>
+            <label for="studentCodeInput" class="label">Qrup Kodu *</label>
+            <input type="text" id="studentCodeInput" class="input" placeholder="Məs: PY-KOM-4821" style="text-transform:uppercase;" />
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <button type="button" id="btnJoinGroup" class="btn btn-teal" style="width:100%;">Qrupa Daxil Ol</button>
+          </div>
+        </div>
+
+        <div id="studentSessionInfo" style="display:none;padding:12px;border-radius:12px;background:var(--teal-soft);border:1px solid #99f6e4;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div id="studentSessionText" style="font-size:0.88rem;font-weight:700;color:var(--teal);"></div>
+          <button type="button" id="btnLeaveGroup" class="btn btn-soft btn-sm">Qrupdan Çıx / Dəyiş</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Cəmi Yoxlanılan KSQ</div>
+          <div id="homeStatTotal" class="stat-val">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cari Sual Sayı</div>
+          <div id="homeStatQ" class="stat-val">10</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Təlim Videoları</div>
+          <div id="homeStatVideos" class="stat-val">11</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Orta Nəticə</div>
+          <div id="homeStatAvg" class="stat-val">—</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="quick-card" data-go="view-ksq" data-roles="teacher">
+          <div class="quick-icon" style="background:#eef2ff;color:#4f46e5;">📝</div>
+          <div class="quick-title">KSQ Yoxla (Toplu Skaner)</div>
+          <div class="quick-desc">1–20 sual seçin, cavab açarını qurun, 20+ vərəq yükləyib oflayn Canvas skanı ilə yoxlayın.</div>
+        </button>
+        <button type="button" class="quick-card" data-go="view-videos" data-roles="teacher,student">
+          <div class="quick-icon" style="background:#fef3c7;color:#b45309;">🎬</div>
+          <div class="quick-title">Təlim Videoları</div>
+          <div class="quick-desc">11 ixtisas üzrə təlim videolarını izləyin, YouTube keçidi saxlayın və ya lokal .mp4 önizləyin.</div>
+        </button>
+        <button type="button" class="quick-card" data-go="view-student-tools" data-roles="student" style="display:none;">
+          <div class="quick-icon" style="background:#ccfbf1;color:#0f766e;">🕒</div>
+          <div class="quick-title">Dərs Cədvəli və Özünü Yoxla</div>
+          <div class="quick-desc">7 dərs saatlıq zəng cədvəlinə baxın və təhlükəsizlik mini-testi ilə özünüzü yoxlayın.</div>
+        </button>
+        <button type="button" class="quick-card" data-go="view-scale" data-roles="teacher">
+          <div class="quick-icon" style="background:#f0fdfa;color:#0f766e;">⚖️</div>
+          <div class="quick-title">Şkala Ayarları</div>
+          <div class="quick-desc">5, 4, 3 və 2 qiymətləri üçün faiz hədlərini dəyişin və yadda saxlayın.</div>
+        </button>
+        <button type="button" class="quick-card" data-go="view-journal" data-roles="teacher">
+          <div class="quick-icon" style="background:#dcfce7;color:#15803d;">📊</div>
+          <div class="quick-title">Jurnal</div>
+          <div class="quick-desc">Bütün şagird nəticələrini görün, CSV ixrac edin, əllə yeni sətir əlavə edin və ya silin.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. KSQ YOXLA (TEACHER ONLY) -->
+    <section id="view-ksq" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-indigo">Toplu KSQ Skaneri • Deterministik Canvas</span>
+            <h2 class="card-title" style="margin-top:6px;">Eyni KSQ Vərəqlərinin Toplu Yoxlanması</h2>
+            <p class="card-desc">1. Sual sayını (1–20) və cavab açarını təyin edin → 2. 20+ vərəq şəklini toplu yükləyin → 3. Sarı xəbərdarlıqlı bəndləri təsdiqləyin → 4. Jurnala yazın.</p>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnToggleOmrSheet" class="btn btn-soft">Çap / Endir: OMR Vərəq</button>
+            <button type="button" id="btnBulkVerifyAndSave" class="btn btn-teal">Hamısını Təsdiqlə və Jurnala Yaz</button>
+          </div>
+        </div>
+
+        <div id="omrSheetContainer" style="display:none;margin-bottom:16px;">
+          <div class="omr-print-area">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>Peşə Yoldaş — Standart KSQ Cavab Vərəqi</strong>
+                <div id="omrMetaLabel" style="font-size:0.82rem;color:#475569;">10 sual</div>
+              </div>
+              <div class="no-print" style="display:flex;gap:8px;">
+                <button type="button" id="btnPrintOmr" class="btn btn-primary btn-sm">Çap Et / PDF</button>
+                <button type="button" id="btnCloseOmr" class="btn btn-soft btn-sm">Bağla</button>
+              </div>
+            </div>
+            <div class="omr-header-boxes">
+              <div class="omr-box">Ad, Soyad: _______________________</div>
+              <div class="omr-box">Qrup / Sinif: ____________________</div>
+              <div class="omr-box">Tarix: ____.____.202__</div>
+            </div>
+            <div id="omrRowsGrid" class="omr-rows"></div>
+          </div>
+        </div>
+
+        <div class="controls-bar no-print">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="questionCountInput" class="label" style="margin:0;">SUAL SAYI (1–20):</label>
+            <input type="number" id="questionCountInput" class="input" min="1" max="20" value="10" style="width:76px;" />
+            <button type="button" class="btn btn-soft btn-sm preset-q" data-q="5">5</button>
+            <button type="button" class="btn btn-soft btn-sm preset-q active" data-q="10">10</button>
+            <button type="button" class="btn btn-soft btn-sm preset-q" data-q="15">15</button>
+            <button type="button" class="btn btn-soft btn-sm preset-q" data-q="20">20</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;">
+            <span id="keyTotalBadge" class="badge badge-indigo">Cəmi: 100 bal (10 sual)</span>
+            <button type="button" id="btnEqualSplit" class="btn btn-soft btn-sm">Bərabər Böl (100 bal)</button>
+            <button type="button" id="btnResetKey" class="btn btn-danger btn-sm">Açarı Sıfırla</button>
+          </div>
+        </div>
+
+        <div id="answerKeyGrid" class="key-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Toplu Vərəq Yükləmə və Skan (20+ Vərəq Dəstəyi)</h3>
+            <p class="card-desc">JPG/PNG/WEBP şəkillərini seçin və ya sürükləyib buraxın. Hər vərəq ayrıca nəticə, bal və sarı xəbərdarlıq statusu ilə açılacaq.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnScanAll" class="btn btn-primary btn-sm">Hamısını Yenidən Skan Et</button>
+            <button type="button" id="btnClearSheets" class="btn btn-soft btn-sm">Siyahını Təmizlə</button>
+          </div>
+        </div>
+
+        <div id="batchDropzone" class="dropzone" role="button" tabindex="0" aria-label="KSQ vərəqlərini yüklə">
+          <div style="font-size:1.5rem;">📤</div>
+          <div style="font-weight:800;margin-top:4px;">KSQ vərəqlərini buraya buraxın və ya seçin</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">Birdən çox şagird vərəqini eyni anda seçə bilərsiniz (oflayn Canvas OMR)</div>
+          <input type="file" id="batchFileInput" accept="image/*" multiple style="display:none;" />
+        </div>
+
+        <div style="margin-top:12px;max-width:420px;">
+          <label for="geminiApiKeyInput" class="label">Opsional Gemini API Açarı (yalnız yerli yaddaşda saxlanır)</label>
+          <input type="password" id="geminiApiKeyInput" class="input" placeholder="Oflayn rejimdə tələb olunmur" />
+        </div>
+
+        <div id="batchSheetsList"></div>
+      </div>
+    </section>
+
+    <!-- 3. TƏLİM VİDEOLARI -->
+    <section id="view-videos" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-amber">11 İxtisas • YouTube &amp; Lokal Önizləmə</span>
+            <h2 class="card-title" style="margin-top:6px;">Peşə Təlim Videoları</h2>
+            <p class="card-desc">Qrup/ixtisas seçin, təlim videolarını izləyin. Müəllim rejimində YouTube keçidi saxlaya və ya lokal .mp4 faylı önizləyə bilərsiniz.</p>
+          </div>
+          <div style="min-width:260px;max-width:360px;flex:1;">
+            <label for="videoGroupFilter" class="label">Qrup / İxtisas Seçimi</label>
+            <select id="videoGroupFilter" class="input" aria-label="Qrup və ya ixtisas üzrə filtr">
+              <option value="all">Bütün Qruplar (11 ixtisas)</option>
+            </select>
+          </div>
+        </div>
+        <div id="videosGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 4. DƏRS CƏDVƏLİ / ÖZÜNÜ YOXLA (STUDENT) -->
+    <section id="view-student-tools" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-teal">Tələbə Rejimi</span>
+            <h2 class="card-title" style="margin-top:6px;">Dərs Cədvəli (Zəng Cədvəli)</h2>
+            <p class="card-desc">Gündəlik 7 dərs saatı və tənəffüs vaxtları.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Dərs</th><th>Başlama</th><th>Bitmə</th><th>Qeyd</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1-ci dərs</td><td>08:30</td><td>09:15</td><td>Əsas mövzu / təlimat</td></tr>
+              <tr><td>2-ci dərs</td><td>09:25</td><td>10:10</td><td>Praktik məşğələ</td></tr>
+              <tr><td>3-cü dərs</td><td>10:20</td><td>11:05</td><td>Emalatxana işi</td></tr>
+              <tr><td>4-cü dərs</td><td>11:20</td><td>12:05</td><td>Emalatxana işi</td></tr>
+              <tr><td>5-ci dərs</td><td>12:15</td><td>13:00</td><td>Texniki baxış</td></tr>
+              <tr><td>6-cı dərs</td><td>13:10</td><td>13:55</td><td>Tapşırıqların müzakirəsi</td></tr>
+              <tr><td>7-ci dərs</td><td>14:00</td><td>14:20</td><td>Yekun və təhlükəsizlik</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Özünü Yoxla (Təhlükəsizlik Mini-Testi)</h2>
+            <p class="card-desc">Cavabları seçin və dərhal özünüzü yoxlayın.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="studentQuizResult" class="badge badge-teal"></span>
+            <button type="button" id="btnResetSelfQuiz" class="btn btn-soft btn-sm">Testi Sıfırla</button>
+          </div>
+        </div>
+        <div id="studentQuizBox" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 5. ŞKALA AYARLARI (TEACHER ONLY) -->
+    <section id="view-scale" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Qiymətləndirmə Şkalası Ayarları</h2>
+            <p class="card-desc">Faiz hədlərini dəyişin. Dəyişikliklər həm KSQ skanerinə, həm də jurnala dərhal tətbiq olunur.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label for="scaleG5" class="label">"5" Qiyməti üçün minimum faiz (%)</label>
+            <input type="number" id="scaleG5" class="input" min="1" max="100" value="80" />
+          </div>
+          <div>
+            <label for="scaleG4" class="label">"4" Qiyməti üçün minimum faiz (%)</label>
+            <input type="number" id="scaleG4" class="input" min="1" max="100" value="60" />
+          </div>
+          <div>
+            <label for="scaleG3" class="label">"3" Qiyməti üçün minimum faiz (%)</label>
+            <input type="number" id="scaleG3" class="input" min="0" max="100" value="30" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnSaveScale" class="btn btn-primary">Şkalanı Yadda Saxla</button>
+          <button type="button" id="btnResetScale" class="btn btn-soft">Standart Şkala (80 / 60 / 30%)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JURNAL (TEACHER ONLY) -->
+    <section id="view-journal" class="view">
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Cəmi Şagird</div>
+          <div id="journalStatCount" class="stat-val">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Orta Nəticə</div>
+          <div id="journalStatAvg" class="stat-val">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ən Yüksək</div>
+          <div id="journalStatMax" class="stat-val">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cari Sual Sayı</div>
+          <div id="journalStatQ" class="stat-val">10</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">KSQ Jurnalı</h2>
+            <p class="card-desc">Nəticələri yoxlayın, CSV ixrac edin, əllə yeni sətir əlavə edin və ya silin.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="journalGroupFilter" class="input" aria-label="Jurnal qrup filtri" style="width:auto;min-width:170px;">
+              <option value="all">Bütün Qruplar</option>
+            </select>
+            <button type="button" id="btnAddJournalRow" class="btn btn-primary btn-sm">+ Əllə Sətir Əlavə Et</button>
+            <button type="button" id="btnExportJournalCsv" class="btn btn-teal btn-sm">CSV Endir</button>
+            <button type="button" id="btnResetJournal" class="btn btn-danger btn-sm">Jurnalı Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Şagird</th>
+                <th>Qrup / Kod</th>
+                <th>Tarix</th>
+                <th>Sual</th>
+                <th>Bal</th>
+                <th>Maks. Bal</th>
+                <th>Faiz</th>
+                <th>Qiymət</th>
+                <th>Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="journalTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "pese_yoldas_state_v2";
+      var OPTIONS = ["A", "B", "C", "D"];
+
+      var VIDEO_MODULES = [
+        {
+          id: "pc_tech_3y",
+          title: "Kompüterlərin təmiri və xidməti üzrə texnik (3 illik)",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "ESD təhlükəsizliyi, RAM/SSD quraşdırılması, kuler təmizliyi və diaqnostika üzrə əsas praktik video.",
+          youtubeUrl: "https://www.youtube.com/watch?v=WUuJJB0MKF4"
+        },
+        {
+          id: "chef_3y",
+          title: "Aşpaz (3 illik)",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Mətbəx gigiyenası, bıçaq texnikası və isti/soyuq yeməklərin hazırlanması üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=YrHpeEwk_-U"
+        },
+        {
+          id: "chef_1y",
+          title: "Aşpaz (1 illik)",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Sürətli baza hazırlığı, porsiya standartları və təhlükəsiz iş qaydası üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=Obe8idEt9qA"
+        },
+        {
+          id: "tourism_3y",
+          title: "Turizm təşkilatçısı (3 illik)",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Marşrut planlaması, müştəri xidməti və ekskursiya idarəetməsi üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=4G4xKNgmeFI"
+        },
+        {
+          id: "hotel_3y",
+          title: "Mehmanxana inzibatçısı (3 illik)",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Qəbul şöbəsi, rezervasiya standartları və qonaq məmnuniyyəti üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=iWhVVIxzZPo"
+        },
+        {
+          id: "barber_mua_nail",
+          title: "Bərbər-vizajist-manikürçü",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Alətlərin sterilizasiyası, saç/üz/dırnaq baxımı və gigiyena qaydaları üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=62AU2uAx9eA"
+        },
+        {
+          id: "web_dev",
+          title: "Veb-dizayn və proqram təminatı",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "HTML/CSS/JS əsasları, adaptiv dizayn və müasir veb tətbiq quruluşu üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=G3e-cpL7ofc"
+        },
+        {
+          id: "tailor",
+          title: "Dərzi",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Ölçü götürmə, parça kəsimi və tikiş maşını ilə səliqəli birləşdirmə üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=oD_KpZm7OaM"
+        },
+        {
+          id: "nanny",
+          title: "Dayə",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Uşaq təhlükəsizliyi, gündəlik rejim və inkişafetdirici fəaliyyətlər üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=pZxCFi-s_Lc"
+        },
+        {
+          id: "graphic_designer",
+          title: "Qrafik-dizayner",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Kompozisiya, tipoqrafiya, rəng balansı və loqo hazırlığı üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=FDFD2-poyGw"
+        },
+        {
+          id: "pastry_chef",
+          title: "Qənnadçı-şirniyyatçı",
+          duration: "Təlimat",
+          lang: "YouTube",
+          desc: "Xəmir növləri, bişirmə temperaturları və dekorasiya texnikaları üzrə təlim videosu.",
+          youtubeUrl: "https://www.youtube.com/watch?v=a6cyle52_xw"
+        }
+      ];
+
+      var SELF_QUIZ = [
+        {
+          q: "RAM modulunu taxmazdan əvvəl ilk təhlükəsizlik addımı hansıdır?",
+          opts: ["Cərəyanı ayırmaq və ESD bilərzik taxmaq", "Kuleri maksimum sürətə qoymaq", "BIOS-u sıfırlamaq"],
+          ans: 0
+        },
+        {
+          q: "Prosessor fanını sıxılmış hava ilə təmizləyərkən pərləri niyə sabit saxlamalıyıq?",
+          opts: ["Daha sürətli təmizlənsin deyə", "Tərs cərəyan (generator effekti) ana kartı zədələməsin deyə", "Səs çıxmasın deyə"],
+          ans: 1
+        },
+        {
+          q: "Termopasta dəyişərkən köhnə qat nə ilə təmizlənməlidir?",
+          opts: ["Yaş salfet və sabun", "İzopropil spirti və tiftiksiz parça", "Adi su"],
+          ans: 1
+        }
+      ];
+
+      var state = {
+        role: "teacher",
+        questionCount: 10,
+        answerKey: [],
+        scale: { g5: 80, g4: 60, g3: 30 },
+        journal: [],
+        videoLinks: {},
+        geminiKey: "",
+        teacherName: "",
+        activeGroupId: "",
+        groups: [],
+        studentSession: null
+      };
+
+      var batchSheets = [];
+      var localVideoUrls = {};
+      var selectedVideoGroup = "all";
+      var selectedJournalGroup = "all";
+      var studentQuizAnswers = {};
+      var noticeTimer = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isSafeHttpUrl(url) {
+        if (typeof url !== "string") return false;
+        var trimmed = url.trim();
+        if (!trimmed) return false;
+        try {
+          var parsed = new URL(trimmed);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function extractYouTubeId(url) {
+        if (!isSafeHttpUrl(url)) return "";
+        try {
+          var parsed = new URL(url.trim());
+          var host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+          var candidate = "";
+          if (host === "youtu.be") {
+            candidate = parsed.pathname.split("/").filter(Boolean)[0] || "";
+          } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+            if (parsed.pathname === "/watch") {
+              candidate = parsed.searchParams.get("v") || "";
+            } else {
+              var parts = parsed.pathname.split("/").filter(Boolean);
+              if (parts.length >= 2 && (parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "v")) {
+                candidate = parts[1];
+              }
+            }
+          }
+          return /^[A-Za-z0-9_-]{11}$/.test(candidate) ? candidate : "";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function sanitizeCsvCell(val) {
+        var str = String(val == null ? "" : val);
+        if (/^[=+\-@\t\r]/.test(str)) {
+          str = "'" + str;
+        }
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+
+      function clampCount(n) {
+        var num = parseInt(n, 10);
+        if (isNaN(num)) return 10;
+        return Math.max(1, Math.min(20, num));
+      }
+
+      function buildDefaultKey(count) {
+        var arr = [];
+        var pts = Math.floor(100 / count);
+        var rem = 100 - pts * count;
+        for (var i = 0; i < count; i++) {
+          arr.push({
+            answer: OPTIONS[i % 4],
+            points: pts + (i < rem ? 1 : 0)
+          });
+        }
+        return arr;
+      }
+
+      function normalizeKey(rawKey, count) {
+        var base = buildDefaultKey(count);
+        if (!Array.isArray(rawKey)) return base;
+        for (var i = 0; i < count; i++) {
+          var item = rawKey[i];
+          if (item && OPTIONS.indexOf(item.answer) >= 0) {
+            base[i].answer = item.answer;
+          }
+          if (item && !isNaN(Number(item.points)) && Number(item.points) >= 0) {
+            base[i].points = Number(item.points);
+          }
+        }
+        return base;
+      }
+
+      function todayAz() {
+        var d = new Date();
+        var dd = String(d.getDate()).padStart(2, "0");
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        var yyyy = d.getFullYear();
+        return dd + "." + mm + "." + yyyy;
+      }
+
+      function showNotice(msg, type) {
+        try {
+          var banner = $("noticeBanner");
+          var text = $("noticeText");
+          if (!banner || !text) return;
+          text.textContent = String(msg || "");
+          banner.className = "notice show " + (type || "ok");
+          if (noticeTimer) clearTimeout(noticeTimer);
+          noticeTimer = setTimeout(function () {
+            banner.className = "notice";
+          }, 4200);
+        } catch (err) {
+          console.warn("showNotice error:", err);
+        }
+      }
+
+      function saveState() {
+        try {
+          var count = clampCount(state.questionCount);
+          var payload = {
+            role: state.role === "student" ? "student" : "teacher",
+            questionCount: count,
+            answerKey: normalizeKey(state.answerKey, count),
+            scale: {
+              g5: Number(state.scale && state.scale.g5) || 80,
+              g4: Number(state.scale && state.scale.g4) || 60,
+              g3: Number(state.scale && state.scale.g3) || 30
+            },
+            journal: Array.isArray(state.journal) ? state.journal : [],
+            videoLinks: state.videoLinks && typeof state.videoLinks === "object" ? state.videoLinks : {},
+            geminiKey: typeof state.geminiKey === "string" ? state.geminiKey : "",
+            teacherName: typeof state.teacherName === "string" ? state.teacherName : "",
+            activeGroupId: typeof state.activeGroupId === "string" ? state.activeGroupId : "",
+            groups: Array.isArray(state.groups) ? state.groups : [],
+            studentSession: state.studentSession && typeof state.studentSession === "object" ? state.studentSession : null
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn("saveState failed:", err);
+          showNotice("Yaddaşa yazmaq mümkün olmadı (brauzer yaddaş limiti).", "warn");
+        }
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var count = 10;
+          state.journal = [];
+          state.videoLinks = {};
+          state.groups = [];
+          state.teacherName = "";
+          state.activeGroupId = "";
+          state.studentSession = null;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state.role = parsed.role === "student" ? "student" : "teacher";
+              count = clampCount(parsed.questionCount);
+              state.questionCount = count;
+              state.answerKey = normalizeKey(parsed.answerKey, count);
+              if (parsed.scale && typeof parsed.scale === "object") {
+                state.scale = {
+                  g5: Number(parsed.scale.g5) || 80,
+                  g4: Number(parsed.scale.g4) || 60,
+                  g3: Number(parsed.scale.g3) || 30
+                };
+              }
+              state.journal = Array.isArray(parsed.journal) ? parsed.journal : [];
+              if (parsed.videoLinks && typeof parsed.videoLinks === "object") {
+                Object.keys(parsed.videoLinks).forEach(function (k) {
+                  var u = parsed.videoLinks[k];
+                  if (typeof u === "string" && isSafeHttpUrl(u)) {
+                    state.videoLinks[k] = u.trim();
+                  }
+                });
+              }
+              state.geminiKey = typeof parsed.geminiKey === "string" ? parsed.geminiKey : "";
+              state.teacherName = typeof parsed.teacherName === "string" ? parsed.teacherName : "";
+              state.activeGroupId = typeof parsed.activeGroupId === "string" ? parsed.activeGroupId : "";
+              state.groups = Array.isArray(parsed.groups) ? parsed.groups : [];
+              state.studentSession = parsed.studentSession && typeof parsed.studentSession === "object"
+                ? parsed.studentSession
+                : null;
+            }
+          }
+          if (!Array.isArray(state.answerKey) || state.answerKey.length !== state.questionCount) {
+            state.answerKey = normalizeKey(state.answerKey, state.questionCount);
+          }
+        } catch (err) {
+          console.warn("loadState failed:", err);
+          state.questionCount = 10;
+          state.answerKey = buildDefaultKey(10);
+          state.journal = [];
+          state.videoLinks = {};
+          state.groups = [];
+          state.studentSession = null;
+        }
+      }
+
+      function getSpecialtyTitle(specId) {
+        var found = VIDEO_MODULES.find(function (v) { return v.id === specId; });
+        return found ? found.title : VIDEO_MODULES[0].title;
+      }
+
+      function generateGroupCode(specId) {
+        var prefixMap = {
+          pc_tech_3y: "KOM",
+          chef_3y: "ASP3",
+          chef_1y: "ASP1",
+          tourism_3y: "TUR",
+          hotel_3y: "MEH",
+          barber_mua_nail: "BER",
+          web_dev: "VEB",
+          tailor: "DER",
+          nanny: "DAY",
+          graphic_designer: "QRA",
+          pastry_chef: "QEN"
+        };
+        var prefix = prefixMap[specId] || "GRP";
+        var existingCodes = {};
+        state.groups.forEach(function (g) {
+          if (g && g.code) existingCodes[String(g.code).toUpperCase()] = true;
+        });
+        var code = "";
+        for (var attempt = 0; attempt < 40; attempt++) {
+          var num = Math.floor(1000 + Math.random() * 9000);
+          code = "PY-" + prefix + "-" + num;
+          if (!existingCodes[code]) break;
+        }
+        return code;
+      }
+
+      function getActiveTeacherGroup() {
+        if (!Array.isArray(state.groups) || !state.groups.length) return null;
+        var found = state.groups.find(function (g) { return g.id === state.activeGroupId; });
+        return found || state.groups[0];
+      }
+
+      function populateTeacherSpecialtySelect() {
+        var sel = $("teacherSpecialtySelect");
+        if (!sel) return;
+        var html = "";
+        for (var i = 0; i < VIDEO_MODULES.length; i++) {
+          var v = VIDEO_MODULES[i];
+          html += '<option value="' + escapeHtml(v.id) + '">' + escapeHtml(v.title) + '</option>';
+        }
+        sel.innerHTML = html;
+        if (!sel.value && VIDEO_MODULES.length) {
+          sel.value = VIDEO_MODULES[0].id;
+        }
+      }
+
+      function populateVideoGroupFilter() {
+        var select = $("videoGroupFilter");
+        if (!select) return;
+        var html = '<option value="all">Bütün Qruplar (' + VIDEO_MODULES.length + ' ixtisas)</option>';
+        for (var i = 0; i < VIDEO_MODULES.length; i++) {
+          var v = VIDEO_MODULES[i];
+          var sel = selectedVideoGroup === v.id ? " selected" : "";
+          html += '<option value="' + escapeHtml(v.id) + '"' + sel + '>' + escapeHtml(v.title) + '</option>';
+        }
+        select.innerHTML = html;
+      }
+
+      function populateJournalGroupFilter() {
+        var select = $("journalGroupFilter");
+        if (!select) return;
+        var codes = {};
+        state.groups.forEach(function (g) {
+          if (g && g.code) codes[g.code] = true;
+        });
+        state.journal.forEach(function (r) {
+          if (r && r.groupCode && r.groupCode !== "—") codes[r.groupCode] = true;
+        });
+        var list = Object.keys(codes).sort();
+        var html = '<option value="all">Bütün Qruplar</option>';
+        for (var i = 0; i < list.length; i++) {
+          var c = list[i];
+          var sel = selectedJournalGroup === c ? " selected" : "";
+          html += '<option value="' + escapeHtml(c) + '"' + sel + '>' + escapeHtml(c) + '</option>';
+        }
+        select.innerHTML = html;
+      }
+
+      function copyTextSafe(text) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(function () {
+              showNotice("Kod kopyalandı: " + text, "ok");
+            }).catch(function () {
+              fallbackCopy(text);
+            });
+          } else {
+            fallbackCopy(text);
+          }
+        } catch (e) {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showNotice("Kod kopyalandı: " + text, "ok");
+        } catch (e) {
+          showNotice("Kodu əllə kopyalayın: " + text, "warn");
+        }
+      }
+
+      function renderTeacherGroups() {
+        try {
+          var tNameInp = $("teacherNameInput");
+          if (tNameInp && document.activeElement !== tNameInp) {
+            tNameInp.value = state.teacherName || "";
+          }
+
+          var activeGroup = getActiveTeacherGroup();
+          var badge = $("teacherActiveGroupBadge");
+          if (badge) {
+            if (activeGroup) {
+              badge.style.display = "inline-flex";
+              badge.textContent = "Aktiv Kod: " + activeGroup.code;
+            } else {
+              badge.style.display = "none";
+            }
+          }
+
+          var listEl = $("teacherGroupsList");
+          var rosterEl = $("teacherRosterBox");
+          if (!listEl || !rosterEl) return;
+
+          if (!state.groups.length) {
+            listEl.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;">Hələ qrup yaradılmayıb. Yuxarıdan Ad Soyad və ixtisas seçib kod yaradın.</div>';
+            rosterEl.innerHTML = "";
+            return;
+          }
+
+          var html = "";
+          for (var i = 0; i < state.groups.length; i++) {
+            var g = state.groups[i];
+            var isAct = activeGroup && g.id === activeGroup.id;
+            var studentsCount = Array.isArray(g.students) ? g.students.length : 0;
+            html += '<div class="group-item' + (isAct ? " active" : "") + '">';
+            html += '  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">';
+            html += '    <span class="badge badge-indigo">' + escapeHtml(g.code) + '</span>';
+            html += '    <span class="badge badge-slate">' + studentsCount + ' tələbə</span>';
+            html += '  </div>';
+            html += '  <div style="font-weight:800;font-size:0.9rem;">' + escapeHtml(g.label || getSpecialtyTitle(g.specialtyId)) + '</div>';
+            html += '  <div style="font-size:0.78rem;color:var(--muted);">Müəllim: ' + escapeHtml(g.teacherName || "—") + '</div>';
+            html += '  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">';
+            html += '    <button type="button" class="btn btn-soft btn-sm grp-select" data-id="' + escapeHtml(g.id) + '">' + (isAct ? "Aktiv" : "Seç") + '</button>';
+            html += '    <button type="button" class="btn btn-soft btn-sm grp-copy" data-code="' + escapeHtml(g.code) + '">Kodu Kopyala</button>';
+            html += '    <button type="button" class="btn btn-danger btn-sm grp-del" data-id="' + escapeHtml(g.id) + '">Sil</button>';
+            html += '  </div>';
+            html += '</div>';
+          }
+          listEl.innerHTML = html;
+
+          if (activeGroup) {
+            var roster = Array.isArray(activeGroup.students) ? activeGroup.students : [];
+            var rHtml = '<div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">Qoşulan Tələbələr — ' + escapeHtml(activeGroup.code) + ' (' + roster.length + ')</div>';
+            if (!roster.length) {
+              rHtml += '<div style="font-size:0.84rem;color:var(--muted);">Bu qrupa hələ tələbə daxil olmayıb.</div>';
+            } else {
+              rHtml += '<div class="table-wrap"><table><thead><tr><th>#</th><th>Ad, Soyad</th><th>Qoşulma Tarixi</th></tr></thead><tbody>';
+              for (var r = 0; r < roster.length; r++) {
+                var st = roster[r];
+                rHtml += '<tr><td>' + (r + 1) + '</td><td><strong>' + escapeHtml(st.name) + '</strong></td><td>' + escapeHtml(st.joinedAt || "") + '</td></tr>';
+              }
+              rHtml += '</tbody></table></div>';
+            }
+            rosterEl.innerHTML = rHtml;
+          } else {
+            rosterEl.innerHTML = "";
+          }
+
+          listEl.querySelectorAll(".grp-select").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              state.activeGroupId = this.getAttribute("data-id");
+              saveState();
+              renderTeacherGroups();
+              showNotice("Aktiv qrup dəyişdirildi.", "ok");
+            });
+          });
+          listEl.querySelectorAll(".grp-copy").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              copyTextSafe(this.getAttribute("data-code"));
+            });
+          });
+          listEl.querySelectorAll(".grp-del").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var id = this.getAttribute("data-id");
+              state.groups = state.groups.filter(function (g) { return g.id !== id; });
+              if (state.activeGroupId === id) {
+                state.activeGroupId = state.groups[0] ? state.groups[0].id : "";
+              }
+              saveState();
+              renderTeacherGroups();
+              populateJournalGroupFilter();
+              showNotice("Qrup silindi.", "ok");
+            });
+          });
+        } catch (err) {
+          console.warn("renderTeacherGroups error:", err);
+        }
+      }
+
+      function renderStudentGroupPanel() {
+        try {
+          var badge = $("studentJoinedBadge");
+          var infoBox = $("studentSessionInfo");
+          var infoText = $("studentSessionText");
+          var nameInp = $("studentNameInput");
+          var codeInp = $("studentCodeInput");
+          var filterSel = $("videoGroupFilter");
+
+          var sess = state.studentSession;
+          if (sess && sess.code) {
+            if (badge) {
+              badge.style.display = "inline-flex";
+              badge.textContent = "Qoşulub: " + sess.code;
+            }
+            if (infoBox) infoBox.style.display = "flex";
+            if (infoText) {
+              infoText.textContent = "Tələbə: " + sess.studentName + " • Qrup: " + sess.label + " • Kod: " + sess.code;
+            }
+            if (nameInp && document.activeElement !== nameInp) nameInp.value = sess.studentName || "";
+            if (codeInp && document.activeElement !== codeInp) codeInp.value = sess.code || "";
+            selectedVideoGroup = sess.specialtyId || "all";
+            if (filterSel) {
+              filterSel.value = selectedVideoGroup;
+              filterSel.disabled = true;
+            }
+          } else {
+            if (badge) badge.style.display = "none";
+            if (infoBox) infoBox.style.display = "none";
+            if (filterSel) filterSel.disabled = false;
+          }
+        } catch (err) {
+          console.warn("renderStudentGroupPanel error:", err);
+        }
+      }
+
+      function computeGrade(earned, maxPts) {
+        var max = Number(maxPts);
+        if (!max || max <= 0 || isNaN(max)) {
+          return { pctText: "—", grade: "—" };
+        }
+        var pct = (Number(earned) / max) * 100;
+        var grade = 2;
+        if (pct >= state.scale.g5) grade = 5;
+        else if (pct >= state.scale.g4) grade = 4;
+        else if (pct >= state.scale.g3) grade = 3;
+        return { pctText: Math.round(pct) + "%", grade: String(grade) };
+      }
+
+      function renderHomeStats() {
+        try {
+          var totalEl = $("homeStatTotal");
+          var qEl = $("homeStatQ");
+          var vEl = $("homeStatVideos");
+          var avgEl = $("homeStatAvg");
+          var rows = Array.isArray(state.journal) ? state.journal : [];
+
+          if (totalEl) totalEl.textContent = String(rows.length);
+          if (qEl) qEl.textContent = String(state.questionCount);
+          if (vEl) vEl.textContent = String(VIDEO_MODULES.length);
+
+          var pcts = [];
+          for (var i = 0; i < rows.length; i++) {
+            var max = Number(rows[i].maxPts);
+            if (max > 0 && !isNaN(max)) {
+              pcts.push((Number(rows[i].earned) / max) * 100);
+            }
+          }
+          if (avgEl) {
+            if (pcts.length) {
+              var sum = pcts.reduce(function (a, b) { return a + b; }, 0);
+              avgEl.textContent = Math.round(sum / pcts.length) + "%";
+            } else {
+              avgEl.textContent = "—";
+            }
+          }
+        } catch (err) {
+          console.warn("renderHomeStats error:", err);
+        }
+      }
+
+      function setQuestionCount(newCount, keepKey) {
+        var count = clampCount(newCount);
+        state.questionCount = count;
+        state.answerKey = keepKey ? normalizeKey(state.answerKey, count) : buildDefaultKey(count);
+        var inp = $("questionCountInput");
+        if (inp) inp.value = String(count);
+        document.querySelectorAll(".preset-q").forEach(function (btn) {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-q")) === count);
+        });
+        saveState();
+        renderAnswerKey();
+        renderOmrSheet();
+        renderHomeStats();
+        renderJournalStats();
+      }
+
+      function renderAnswerKey() {
+        var grid = $("answerKeyGrid");
+        var badge = $("keyTotalBadge");
+        if (!grid) return;
+
+        var totalPts = 0;
+        var html = "";
+        for (var i = 0; i < state.questionCount; i++) {
+          var item = state.answerKey[i] || { answer: "A", points: 10 };
+          totalPts += Number(item.points) || 0;
+          html += '<div class="key-item">';
+          html += '  <div class="key-top">';
+          html += '    <strong>' + (i + 1) + '. Sual</strong>';
+          html += '    <input type="number" class="input key-pts" data-idx="' + i + '" min="0" max="100" value="' + escapeHtml(item.points) + '" style="width:68px;padding:4px 6px;font-size:0.8rem;" aria-label="' + (i + 1) + '. sual balı" />';
+          html += '  </div>';
+          html += '  <div class="opt-row">';
+          for (var o = 0; o < OPTIONS.length; o++) {
+            var opt = OPTIONS[o];
+            var active = item.answer === opt ? " active" : "";
+            html += '<button type="button" class="opt-btn key-opt' + active + '" data-idx="' + i + '" data-opt="' + opt + '">' + opt + '</button>';
+          }
+          html += '  </div>';
+          html += '</div>';
+        }
+        grid.innerHTML = html;
+        if (badge) badge.textContent = "Cəmi: " + totalPts + " bal (" + state.questionCount + " sual)";
+
+        grid.querySelectorAll(".key-opt").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(this.getAttribute("data-idx"));
+            var opt = this.getAttribute("data-opt");
+            if (state.answerKey[idx]) {
+              state.answerKey[idx].answer = opt;
+              saveState();
+              recalcAllSheets();
+              renderAnswerKey();
+            }
+          });
+        });
+
+        grid.querySelectorAll(".key-pts").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            var idx = Number(this.getAttribute("data-idx"));
+            var val = Math.max(0, Number(this.value) || 0);
+            if (state.answerKey[idx]) {
+              state.answerKey[idx].points = val;
+              saveState();
+              recalcAllSheets();
+              renderAnswerKey();
+            }
+          });
+        });
+      }
+
+      function renderOmrSheet() {
+        var rowsGrid = $("omrRowsGrid");
+        var meta = $("omrMetaLabel");
+        if (!rowsGrid) return;
+        if (meta) meta.textContent = state.questionCount + " sual";
+        var html = "";
+        for (var i = 0; i < state.questionCount; i++) {
+          html += '<div class="omr-row"><span>' + (i + 1) + '.</span><div class="omr-bubbles">';
+          for (var o = 0; o < OPTIONS.length; o++) {
+            html += '<span class="omr-bubble">' + OPTIONS[o] + '</span>';
+          }
+          html += '</div></div>';
+        }
+        rowsGrid.innerHTML = html;
+      }
+
+      /* Deterministic Canvas OMR Scanner */
+      function scanImageCanvas(dataUrl, questionCount) {
+        return new Promise(function (resolve) {
+          try {
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var canvas = document.createElement("canvas");
+                var w = 320;
+                var h = 420;
+                canvas.width = w;
+                canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+
+                var marks = [];
+                var ambiguousCount = 0;
+                var topY = Math.round(h * 0.24);
+                var rowH = Math.max(12, Math.floor((h * 0.68) / questionCount));
+
+                for (var q = 0; q < questionCount; q++) {
+                  var y = topY + q * rowH;
+                  var maxDark = 0;
+                  var secondDark = 0;
+                  var bestIdx = -1;
+
+                  for (var o = 0; o < 4; o++) {
+                    var x = Math.round(w * 0.28 + o * (w * 0.16));
+                    var data = ctx.getImageData(Math.max(0, x - 6), Math.max(0, y - 6), 12, 12).data;
+                    var sum = 0;
+                    var countPx = 0;
+                    for (var p = 0; p < data.length; p += 4) {
+                      var lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
+                      sum += 255 - lum;
+                      countPx++;
+                    }
+                    var darkness = countPx ? sum / countPx : 0;
+                    if (darkness > maxDark) {
+                      secondDark = maxDark;
+                      maxDark = darkness;
+                      bestIdx = o;
+                    } else if (darkness > secondDark) {
+                      secondDark = darkness;
+                    }
+                  }
+
+                  var isAmbiguous = maxDark < 24 || (maxDark - secondDark) < 7;
+                  if (isAmbiguous) ambiguousCount++;
+                  marks.push({
+                    pick: isAmbiguous ? "" : OPTIONS[bestIdx],
+                    ambiguous: isAmbiguous,
+                    verified: !isAmbiguous
+                  });
+                }
+
+                resolve({ marks: marks, ambiguousCount: ambiguousCount });
+              } catch (err) {
+                resolve(fallbackMarks(questionCount));
+              }
+            };
+            img.onerror = function () {
+              resolve(fallbackMarks(questionCount));
+            };
+            img.src = dataUrl;
+          } catch (err) {
+            resolve(fallbackMarks(questionCount));
+          }
+        });
+      }
+
+      function fallbackMarks(questionCount) {
+        var marks = [];
+        for (var i = 0; i < questionCount; i++) {
+          marks.push({ pick: "", ambiguous: true, verified: false });
+        }
+        return { marks: marks, ambiguousCount: questionCount };
+      }
+
+      function computeSheetScore(sheet) {
+        var earned = 0;
+        var maxPts = 0;
+        var pendingWarn = 0;
+        for (var i = 0; i < state.questionCount; i++) {
+          var key = state.answerKey[i] || { answer: "A", points: 0 };
+          var pts = Number(key.points) || 0;
+          maxPts += pts;
+          var m = (sheet.marks && sheet.marks[i]) || { pick: "", ambiguous: true, verified: false };
+          if (m.ambiguous && !m.verified) pendingWarn++;
+          if (m.pick && m.pick === key.answer) earned += pts;
+        }
+        return { earned: earned, maxPts: maxPts, pendingWarn: pendingWarn };
+      }
+
+      function recalcAllSheets() {
+        for (var i = 0; i < batchSheets.length; i++) {
+          var s = batchSheets[i];
+          if (!Array.isArray(s.marks)) s.marks = [];
+          while (s.marks.length < state.questionCount) {
+            s.marks.push({ pick: "", ambiguous: true, verified: false });
+          }
+          if (s.marks.length > state.questionCount) {
+            s.marks = s.marks.slice(0, state.questionCount);
+          }
+          var calc = computeSheetScore(s);
+          s.earned = calc.earned;
+          s.maxPts = calc.maxPts;
+          s.pendingWarn = calc.pendingWarn;
+        }
+        renderBatchSheets();
+      }
+
+      function handleBatchFiles(files) {
+        if (!files || !files.length) return;
+        var list = Array.prototype.slice.call(files);
+        var loaded = 0;
+        var activeGroup = getActiveTeacherGroup();
+
+        list.forEach(function (file, idx) {
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            var id = "sheet_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6);
+            var cleanName = (file.name || "Vərəq").replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+            batchSheets.push({
+              id: id,
+              name: cleanName,
+              date: todayAz(),
+              group: activeGroup ? activeGroup.code : "",
+              dataUrl: (e.target && e.target.result) || "",
+              marks: [],
+              earned: 0,
+              maxPts: 0,
+              pendingWarn: 0,
+              scanned: false
+            });
+            loaded++;
+            if (loaded === list.length) {
+              scanAllSheets();
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function scanAllSheets() {
+        if (!batchSheets.length) {
+          renderBatchSheets();
+          return;
+        }
+        var promises = batchSheets.map(function (sheet) {
+          return scanImageCanvas(sheet.dataUrl, state.questionCount).then(function (res) {
+            sheet.marks = res.marks;
+            sheet.scanned = true;
+            var calc = computeSheetScore(sheet);
+            sheet.earned = calc.earned;
+            sheet.maxPts = calc.maxPts;
+            sheet.pendingWarn = calc.pendingWarn;
+          });
+        });
+        Promise.all(promises).then(function () {
+          renderBatchSheets();
+          showNotice(batchSheets.length + " vərəq oflayn Canvas OMR ilə skan edildi.", "ok");
+        });
+      }
+
+      function findSheet(id) {
+        for (var i = 0; i < batchSheets.length; i++) {
+          if (batchSheets[i].id === id) return batchSheets[i];
+        }
+        return null;
+      }
+
+      function saveSheetToJournal(sh) {
+        var calc = computeSheetScore(sh);
+        var info = computeGrade(calc.earned, calc.maxPts);
+        var activeGroup = state.role === "teacher" ? getActiveTeacherGroup() : null;
+        state.journal.unshift({
+          id: "j_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name: (sh.name || "Adsız Şagird").trim(),
+          groupCode: (sh.group || (activeGroup ? activeGroup.code : "") || "—").trim(),
+          teacherName: state.teacherName || (activeGroup ? activeGroup.teacherName : "") || "",
+          date: (sh.date || todayAz()).trim(),
+          questions: state.questionCount,
+          earned: calc.earned,
+          maxPts: calc.maxPts,
+          pctText: info.pctText,
+          grade: info.grade
+        });
+        saveState();
+      }
+
+      function renderBatchSheets() {
+        var box = $("batchSheetsList");
+        if (!box) return;
+        if (!batchSheets.length) {
+          box.innerHTML = "";
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < batchSheets.length; i++) {
+          var s = batchSheets[i];
+          var calc = computeSheetScore(s);
+          var gradeInfo = computeGrade(calc.earned, calc.maxPts);
+          var hasWarn = calc.pendingWarn > 0;
+
+          html += '<div class="sheet-card' + (hasWarn ? " amber-flag" : "") + '">';
+          html += '  <div class="sheet-top">';
+          html += '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">';
+          html += '      <strong>' + (i + 1) + '. Vərəq</strong>';
+          html += '      <span class="badge badge-indigo">' + calc.earned + ' / ' + calc.maxPts + ' bal (' + gradeInfo.pctText + ')</span>';
+          html += '      <span class="badge badge-green">Qiymət: ' + gradeInfo.grade + '</span>';
+          if (hasWarn) {
+            html += '      <span class="badge badge-amber">⚠ ' + calc.pendingWarn + ' sarı xəbərdarlıq</span>';
+          }
+          html += '    </div>';
+          html += '    <div style="display:flex;gap:6px;">';
+          if (hasWarn) {
+            html += '      <button type="button" class="btn btn-teal btn-sm sheet-verify" data-id="' + escapeHtml(s.id) + '">Xəbərdarlıqları Təsdiqlə</button>';
+          }
+          html += '      <button type="button" class="btn btn-primary btn-sm sheet-save" data-id="' + escapeHtml(s.id) + '">Jurnala Yaz</button>';
+          html += '      <button type="button" class="btn btn-danger btn-sm sheet-remove" data-id="' + escapeHtml(s.id) + '">Sil</button>';
+          html += '    </div>';
+          html += '  </div>';
+
+          html += '  <div class="sheet-fields">';
+          html += '    <div><label class="label">Ad, Soyad</label><input type="text" class="input sheet-name" data-id="' + escapeHtml(s.id) + '" value="' + escapeHtml(s.name) + '" /></div>';
+          html += '    <div><label class="label">Qrup / Sinif</label><input type="text" class="input sheet-group" data-id="' + escapeHtml(s.id) + '" value="' + escapeHtml(s.group) + '" placeholder="Qrup kodu" /></div>';
+          html += '    <div><label class="label">Tarix</label><input type="text" class="input sheet-date" data-id="' + escapeHtml(s.id) + '" value="' + escapeHtml(s.date) + '" /></div>';
+          html += '  </div>';
+
+          html += '  <div class="marks-wrap">';
+          for (var q = 0; q < state.questionCount; q++) {
+            var m = s.marks[q] || { pick: "", ambiguous: true, verified: false };
+            var keyAns = (state.answerKey[q] && state.answerKey[q].answer) || "A";
+            var isWarnChip = m.ambiguous && !m.verified;
+            html += '<div class="mark-chip' + (isWarnChip ? " warn" : "") + '">';
+            html += '  <span>' + (q + 1) + ' (Açar:' + keyAns + ')</span>';
+            html += '  <select class="sheet-pick" data-id="' + escapeHtml(s.id) + '" data-q="' + q + '">';
+            html += '    <option value=""' + (m.pick === "" ? " selected" : "") + '>—</option>';
+            for (var o = 0; o < OPTIONS.length; o++) {
+              var opt = OPTIONS[o];
+              html += '<option value="' + opt + '"' + (m.pick === opt ? " selected" : "") + '>' + opt + '</option>';
+            }
+            html += '  </select>';
+            html += '</div>';
+          }
+          html += '  </div>';
+          html += '</div>';
+        }
+        box.innerHTML = html;
+
+        box.querySelectorAll(".sheet-name").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var sh = findSheet(this.getAttribute("data-id"));
+            if (sh) sh.name = this.value;
+          });
+        });
+        box.querySelectorAll(".sheet-group").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var sh = findSheet(this.getAttribute("data-id"));
+            if (sh) sh.group = this.value;
+          });
+        });
+        box.querySelectorAll(".sheet-date").forEach(function (inp) {
+          inp.addEventListener("input", function () {
+            var sh = findSheet(this.getAttribute("data-id"));
+            if (sh) sh.date = this.value;
+          });
+        });
+        box.querySelectorAll(".sheet-pick").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var sh = findSheet(this.getAttribute("data-id"));
+            var q = Number(this.getAttribute("data-q"));
+            if (sh && sh.marks[q]) {
+              sh.marks[q].pick = this.value;
+              sh.marks[q].verified = true;
+              renderBatchSheets();
+            }
+          });
+        });
+        box.querySelectorAll(".sheet-verify").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var sh = findSheet(this.getAttribute("data-id"));
+            if (!sh) return;
+            for (var q = 0; q < sh.marks.length; q++) {
+              sh.marks[q].verified = true;
+            }
+            renderBatchSheets();
+            showNotice(sh.name + " üçün sarı xəbərdarlıqlar təsdiqləndi.", "ok");
+          });
+        });
+        box.querySelectorAll(".sheet-save").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = this.getAttribute("data-id");
+            var sh = findSheet(id);
+            if (!sh) return;
+            saveSheetToJournal(sh);
+            batchSheets = batchSheets.filter(function (x) { return x.id !== id; });
+            renderBatchSheets();
+            populateJournalGroupFilter();
+            renderJournal();
+            renderHomeStats();
+            showNotice(sh.name + " jurnala yazıldı.", "ok");
+          });
+        });
+        box.querySelectorAll(".sheet-remove").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = this.getAttribute("data-id");
+            batchSheets = batchSheets.filter(function (x) { return x.id !== id; });
+            renderBatchSheets();
+          });
+        });
+      }
+
+      /* Training Videos */
+      function renderVideos() {
+        var grid = $("videosGrid");
+        if (!grid) return;
+        var isTeacher = state.role === "teacher";
+        var html = "";
+
+        var visibleModules = selectedVideoGroup === "all"
+          ? VIDEO_MODULES
+          : VIDEO_MODULES.filter(function (item) { return item.id === selectedVideoGroup; });
+
+        for (var i = 0; i < visibleModules.length; i++) {
+          var v = visibleModules[i];
+          var rawSaved = state.videoLinks && state.videoLinks[v.id];
+          var savedUrl = isSafeHttpUrl(rawSaved) ? rawSaved : (isSafeHttpUrl(v.youtubeUrl) ? v.youtubeUrl : "");
+          var localUrl = localVideoUrls[v.id] || "";
+          var ytId = extractYouTubeId(savedUrl);
+
+          html += '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:0;">';
+          html += '  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">';
+          html += '    <div style="font-weight:800;font-size:0.98rem;">' + escapeHtml(v.title) + '</div>';
+          html += '    <span class="badge badge-indigo">' + escapeHtml(v.duration) + '</span>';
+          html += '  </div>';
+          html += '  <div style="font-size:0.84rem;color:var(--muted);">' + escapeHtml(v.desc) + '</div>';
+          html += '  <div><span class="badge badge-slate">' + escapeHtml(v.lang) + '</span></div>';
+
+          if (localUrl) {
+            html += '  <video src="' + escapeHtml(localUrl) + '" controls style="width:100%;border-radius:10px;background:#000;max-height:220px;"></video>';
+          } else if (ytId) {
+            html += '  <div style="position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#0f172a;">';
+            html += '    <iframe src="https://www.youtube-nocookie.com/embed/' + escapeHtml(ytId) + '" title="' + escapeHtml(v.title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>';
+            html += '  </div>';
+          } else {
+            html += '  <div style="border:1px dashed var(--border);border-radius:10px;padding:18px 10px;text-align:center;color:var(--muted);font-size:0.82rem;background:var(--surface-2);">' + (isTeacher ? "Lokal .mp4 seçildikdə və ya YouTube keçidi əlavə edildikdə burada görünəcək." : "Müəllimin əlavə etdiyi video keçidi və ya lokal önizləmə burada görünəcək.") + '</div>';
+          }
+
+          if (isTeacher) {
+            html += '  <div>';
+            html += '    <label class="label">YouTube / Google Drive Keçidi</label>';
+            html += '    <div style="display:flex;gap:6px;">';
+            html += '      <input type="url" class="input video-url-input" data-id="' + escapeHtml(v.id) + '" value="' + escapeHtml(savedUrl) + '" placeholder="https://www.youtube.com/watch?v=..." />';
+            html += '      <button type="button" class="btn btn-primary btn-sm video-save-url" data-id="' + escapeHtml(v.id) + '">Saxla</button>';
+            html += '    </div>';
+            html += '  </div>';
+            html += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
+            html += '    <label class="btn btn-soft btn-sm" style="cursor:pointer;">Lokal .mp4 Seç<input type="file" accept="video/mp4,video/*" class="video-file-input" data-id="' + escapeHtml(v.id) + '" style="display:none;" /></label>';
+            if (savedUrl) {
+              html += '    <a href="' + escapeHtml(savedUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">YouTube-da Aç</a>';
+            }
+            html += '  </div>';
+          } else if (savedUrl) {
+            html += '  <div><a href="' + escapeHtml(savedUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">YouTube-da Aç</a></div>';
+          } else {
+            html += '  <div style="font-size:0.78rem;color:var(--muted);">Keçid hələ müəllim tərəfindən əlavə edilməyib.</div>';
+          }
+          html += '</div>';
+        }
+        grid.innerHTML = html;
+
+        if (!isTeacher) return;
+
+        grid.querySelectorAll(".video-save-url").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = this.getAttribute("data-id");
+            var inp = grid.querySelector('.video-url-input[data-id="' + id + '"]');
+            var val = inp ? inp.value.trim() : "";
+            if (!state.videoLinks) state.videoLinks = {};
+            if (val && !isSafeHttpUrl(val)) {
+              showNotice("Yalnız http:// və ya https:// ilə başlayan keçidlər qəbul edilir.", "warn");
+              return;
+            }
+            if (val) {
+              state.videoLinks[id] = val;
+            } else {
+              delete state.videoLinks[id];
+            }
+            saveState();
+            renderVideos();
+            showNotice("Video keçidi yadda saxlanıldı.", "ok");
+          });
+        });
+
+        grid.querySelectorAll(".video-file-input").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            var id = this.getAttribute("data-id");
+            var file = this.files && this.files[0];
+            if (!file) return;
+            try {
+              if (localVideoUrls[id]) URL.revokeObjectURL(localVideoUrls[id]);
+              localVideoUrls[id] = URL.createObjectURL(file);
+              renderVideos();
+              showNotice(file.name + " lokal önizləmə üçün yükləndi.", "ok");
+            } catch (err) {
+              console.warn("Local video preview failed:", err);
+              showNotice("Lokal video önizləməsi açıla bilmədi.", "warn");
+            }
+          });
+        });
+      }
+
+      /* Student Self-Check Quiz */
+      function renderStudentQuiz() {
+        var box = $("studentQuizBox");
+        var res = $("studentQuizResult");
+        if (!box) return;
+
+        var html = "";
+        var correctCount = 0;
+        var answeredCount = 0;
+
+        for (var i = 0; i < SELF_QUIZ.length; i++) {
+          var item = SELF_QUIZ[i];
+          var picked = studentQuizAnswers[i];
+          if (typeof picked === "number") {
+            answeredCount++;
+            if (picked === item.ans) correctCount++;
+          }
+          html += '<div class="quiz-item">';
+          html += '  <div style="font-weight:800;font-size:0.94rem;">' + (i + 1) + '. ' + escapeHtml(item.q) + '</div>';
+          html += '  <div class="quiz-opts">';
+          for (var o = 0; o < item.opts.length; o++) {
+            var isPicked = picked === o;
+            var cls = isPicked ? "btn btn-teal btn-sm" : "btn btn-soft btn-sm";
+            html += '    <button type="button" class="' + cls + ' quiz-opt-btn" data-q="' + i + '" data-o="' + o + '">' + escapeHtml(item.opts[o]) + '</button>';
+          }
+          html += '  </div>';
+          if (typeof picked === "number") {
+            var ok = picked === item.ans;
+            html += '  <div style="margin-top:8px;font-size:0.82rem;font-weight:700;color:' + (ok ? "var(--green)" : "var(--red)") + ';">' + (ok ? "✓ Doğru cavab" : "✕ Yanlış — doğru variant: " + escapeHtml(item.opts[item.ans])) + '</div>';
+          }
+          html += '</div>';
+        }
+        box.innerHTML = html;
+
+        if (res) {
+          res.textContent = answeredCount > 0
+            ? "Nəticə: " + correctCount + " / " + SELF_QUIZ.length + " doğru"
+            : "";
+        }
+
+        box.querySelectorAll(".quiz-opt-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var q = Number(this.getAttribute("data-q"));
+            var o = Number(this.getAttribute("data-o"));
+            studentQuizAnswers[q] = o;
+            renderStudentQuiz();
+          });
+        });
+      }
+
+      /* Scale */
+      function renderScale() {
+        var g5 = $("scaleG5");
+        var g4 = $("scaleG4");
+        var g3 = $("scaleG3");
+        if (g5) g5.value = String(state.scale.g5);
+        if (g4) g4.value = String(state.scale.g4);
+        if (g3) g3.value = String(state.scale.g3);
+      }
+
+      function renderJournalStats() {
+        var countEl = $("journalStatCount");
+        var avgEl = $("journalStatAvg");
+        var maxEl = $("journalStatMax");
+        var qEl = $("journalStatQ");
+        var rows = Array.isArray(state.journal) ? state.journal : [];
+        if (countEl) countEl.textContent = String(rows.length);
+        if (qEl) qEl.textContent = String(state.questionCount);
+
+        var pcts = [];
+        for (var i = 0; i < rows.length; i++) {
+          var max = Number(rows[i].maxPts);
+          if (max > 0 && !isNaN(max)) {
+            pcts.push((Number(rows[i].earned) / max) * 100);
+          }
+        }
+        if (avgEl) {
+          if (pcts.length) {
+            var sum = pcts.reduce(function (a, b) { return a + b; }, 0);
+            avgEl.textContent = Math.round(sum / pcts.length) + "%";
+          } else {
+            avgEl.textContent = "—";
+          }
+        }
+        if (maxEl) {
+          if (pcts.length) {
+            maxEl.textContent = Math.round(Math.max.apply(null, pcts)) + "%";
+          } else {
+            maxEl.textContent = "—";
+          }
+        }
+      }
+
+      function renderJournal() {
+        var tbody = $("journalTbody");
+        renderJournalStats();
+        if (!tbody) return;
+
+        var filtered = selectedJournalGroup === "all"
+          ? state.journal
+          : state.journal.filter(function (r) { return (r.groupCode || "—") === selectedJournalGroup; });
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px;">Jurnal boşdur. KSQ skanerindən nəticə göndərin və ya əllə sətir əlavə edin.</td></tr>';
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < filtered.length; i++) {
+          var r = filtered[i];
+          var info = computeGrade(r.earned, r.maxPts);
+          html += '<tr>';
+          html += '  <td>' + (i + 1) + '</td>';
+          html += '  <td><input type="text" class="input j-name" data-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.name) + '" style="min-width:140px;" /></td>';
+          html += '  <td><span class="badge badge-slate">' + escapeHtml(r.groupCode || "—") + '</span></td>';
+          html += '  <td><input type="text" class="input j-date" data-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.date) + '" style="width:105px;" /></td>';
+          html += '  <td>' + escapeHtml(r.questions || state.questionCount) + '</td>';
+          html += '  <td><input type="number" class="input j-earned" data-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.earned) + '" style="width:74px;" /></td>';
+          html += '  <td><input type="number" class="input j-max" data-id="' + escapeHtml(r.id) + '" value="' + escapeHtml(r.maxPts) + '" style="width:78px;" /></td>';
+          html += '  <td><strong>' + escapeHtml(info.pctText) + '</strong></td>';
+          html += '  <td><span class="badge badge-indigo">' + escapeHtml(info.grade) + '</span></td>';
+          html += '  <td><button type="button" class="btn btn-danger btn-sm j-del" data-id="' + escapeHtml(r.id) + '">Sil</button></td>';
+          html += '</tr>';
+        }
+        tbody.innerHTML = html;
+
+        tbody.querySelectorAll(".j-name, .j-date, .j-earned, .j-max").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            var id = this.getAttribute("data-id");
+            var row = state.journal.find(function (x) { return x.id === id; });
+            if (!row) return;
+            var tr = this.closest("tr");
+            if (!tr) return;
+            var nameInp = tr.querySelector(".j-name");
+            var dateInp = tr.querySelector(".j-date");
+            var earnedInp = tr.querySelector(".j-earned");
+            var maxInp = tr.querySelector(".j-max");
+            row.name = (nameInp && nameInp.value.trim()) || "Adsız Şagird";
+            row.date = (dateInp && dateInp.value.trim()) || todayAz();
+            row.earned = Number(earnedInp && earnedInp.value) || 0;
+            row.maxPts = Math.max(0, Number(maxInp && maxInp.value) || 0);
+            saveState();
+            renderJournal();
+            renderHomeStats();
+          });
+        });
+
+        tbody.querySelectorAll(".j-del").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = this.getAttribute("data-id");
+            state.journal = state.journal.filter(function (x) { return x.id !== id; });
+            saveState();
+            populateJournalGroupFilter();
+            renderJournal();
+            renderHomeStats();
+            showNotice("Sətir silindi.", "ok");
+          });
+        });
+      }
+
+      function exportJournalCsv() {
+        try {
+          if (!state.journal.length) {
+            showNotice("İxrac etmək üçün jurnalda qeyd yoxdur.", "warn");
+            return;
+          }
+          var headers = ["#", "Şagird", "Qrup / Kod", "Tarix", "Sual", "Bal", "Maks. Bal", "Faiz", "Qiymət"];
+          var lines = [headers.map(sanitizeCsvCell).join(",")];
+          for (var i = 0; i < state.journal.length; i++) {
+            var r = state.journal[i];
+            var info = computeGrade(r.earned, r.maxPts);
+            lines.push([
+              i + 1,
+              r.name,
+              r.groupCode || "—",
+              r.date,
+              r.questions || state.questionCount,
+              r.earned,
+              r.maxPts,
+              info.pctText,
+              info.grade
+            ].map(sanitizeCsvCell).join(","));
+          }
+          var blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "pese_yoldas_jurnal.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showNotice("CSV faylı endirildi.", "ok");
+        } catch (err) {
+          console.warn("exportJournalCsv error:", err);
+          showNotice("CSV ixracı zamanı xəta baş verdi.", "err");
+        }
+      }
+
+      function isViewAllowedForRole(viewId, role) {
+        var teacherOnly = { "view-ksq": true, "view-scale": true, "view-journal": true };
+        var studentOnly = { "view-student-tools": true };
+        if (role === "student" && teacherOnly[viewId]) return false;
+        if (role === "teacher" && studentOnly[viewId]) return false;
+        return true;
+      }
+
+      function switchView(viewId) {
+        try {
+          var targetId = viewId || "view-home";
+          if (!isViewAllowedForRole(targetId, state.role)) {
+            targetId = "view-home";
+          }
+          document.querySelectorAll(".view").forEach(function (sec) {
+            sec.classList.toggle("active", sec.id === targetId);
+          });
+          document.querySelectorAll(".nav-btn").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-view") === targetId);
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          console.warn("switchView error:", err);
+        }
+      }
+
+      function applyRole(role, announce) {
+        try {
+          var isTeacher = role !== "student";
+          state.role = isTeacher ? "teacher" : "student";
+          saveState();
+
+          document.querySelectorAll(".role-btn").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-role") === state.role);
+          });
+          document.querySelectorAll("[data-role-card]").forEach(function (card) {
+            var r = card.getAttribute("data-role-card");
+            card.classList.toggle("active", r === state.role);
+          });
+
+          document.querySelectorAll("[data-roles]").forEach(function (el) {
+            var allowed = (el.getAttribute("data-roles") || "").split(",");
+            var ok = allowed.indexOf(state.role) >= 0;
+            if (el.classList.contains("nav-btn") || el.classList.contains("quick-card") || el.classList.contains("group-panel")) {
+              el.style.display = ok ? "" : "none";
+            }
+          });
+
+          var activeView = document.querySelector(".view.active");
+          if (activeView && !isViewAllowedForRole(activeView.id, state.role)) {
+            switchView("view-home");
+          }
+
+          if (isTeacher) {
+            renderTeacherGroups();
+          } else {
+            renderStudentGroupPanel();
+          }
+
+          renderVideos();
+
+          if (announce) {
+            showNotice(
+              isTeacher ? "Müəllim rejimi aktivdir (tam giriş)." : "Tələbə rejimi aktivdir (təhlükəsiz görünüş).",
+              "ok"
+            );
+          }
+        } catch (err) {
+          console.warn("applyRole error:", err);
+        }
+      }
+
+      function renderAll() {
+        populateTeacherSpecialtySelect();
+        populateVideoGroupFilter();
+        populateJournalGroupFilter();
+        renderAnswerKey();
+        renderOmrSheet();
+        renderScale();
+        renderStudentQuiz();
+        renderJournal();
+        renderHomeStats();
+        renderTeacherGroups();
+        renderStudentGroupPanel();
+        renderVideos();
+      }
+
+      function bindEvents() {
+        try {
+          var saveTeacherBtn = $("btnSaveTeacherProfile");
+          if (saveTeacherBtn) {
+            saveTeacherBtn.addEventListener("click", function () {
+              var inp = $("teacherNameInput");
+              var name = (inp && inp.value ? inp.value : "").trim();
+              if (!name) {
+                showNotice("Zəhmət olmasa müəllimin Ad, Soyadını yazın.", "warn");
+                return;
+              }
+              state.teacherName = name;
+              saveState();
+              renderTeacherGroups();
+              showNotice("Müəllim profili yadda saxlanıldı.", "ok");
+            });
+          }
+
+          var createGroupBtn = $("btnCreateGroupCode");
+          if (createGroupBtn) {
+            createGroupBtn.addEventListener("click", function () {
+              var nameInp = $("teacherNameInput");
+              var specSel = $("teacherSpecialtySelect");
+              var labelInp = $("teacherCustomGroupInput");
+              var name = (nameInp && nameInp.value ? nameInp.value : "").trim();
+              var specId = (specSel && specSel.value) || VIDEO_MODULES[0].id;
+              var customLabel = (labelInp && labelInp.value ? labelInp.value : "").trim();
+              if (!name) {
+                showNotice("Qrup yaratmaq üçün əvvəl müəllimin Ad, Soyadını yazın.", "warn");
+                return;
+              }
+              state.teacherName = name;
+              var code = generateGroupCode(specId);
+              var specTitle = getSpecialtyTitle(specId);
+              var newGroup = {
+                id: "grp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                code: code,
+                teacherName: name,
+                specialtyId: specId,
+                label: customLabel ? (customLabel + " — " + specTitle) : specTitle,
+                createdAt: todayAz(),
+                students: []
+              };
+              state.groups.unshift(newGroup);
+              state.activeGroupId = newGroup.id;
+              saveState();
+              renderTeacherGroups();
+              populateJournalGroupFilter();
+              showNotice("Yeni qrup yaradıldı! Kod: " + code, "ok");
+            });
+          }
+
+          var joinGroupBtn = $("btnJoinGroup");
+          if (joinGroupBtn) {
+            joinGroupBtn.addEventListener("click", function () {
+              var nameInp = $("studentNameInput");
+              var codeInp = $("studentCodeInput");
+              var studentName = (nameInp && nameInp.value ? nameInp.value : "").trim();
+              var rawCode = (codeInp && codeInp.value ? codeInp.value : "").trim().toUpperCase();
+              if (!studentName) {
+                showNotice("Zəhmət olmasa Ad, Soyadınızı yazın.", "warn");
+                return;
+              }
+              if (!rawCode) {
+                showNotice("Zəhmət olmasa qrup kodunu daxil edin.", "warn");
+                return;
+              }
+              var targetGroup = state.groups.find(function (g) {
+                return String(g.code || "").toUpperCase() === rawCode;
+              });
+              if (!targetGroup) {
+                showNotice("Bu kodla qrup tapılmadı. Müəllim rejimində qrup yaradın və ya kodu yoxlayın.", "err");
+                return;
+              }
+              if (!Array.isArray(targetGroup.students)) targetGroup.students = [];
+              var exists = targetGroup.students.some(function (st) {
+                return String(st.name || "").toLowerCase() === studentName.toLowerCase();
+              });
+              if (!exists) {
+                targetGroup.students.push({ name: studentName, joinedAt: todayAz() });
+              }
+              state.studentSession = {
+                studentName: studentName,
+                code: targetGroup.code,
+                groupId: targetGroup.id,
+                specialtyId: targetGroup.specialtyId,
+                label: targetGroup.label
+              };
+              saveState();
+              renderStudentGroupPanel();
+              renderVideos();
+              showNotice(targetGroup.code + " qrupuna daxil oldunuz!", "ok");
+            });
+          }
+
+          var leaveGroupBtn = $("btnLeaveGroup");
+          if (leaveGroupBtn) {
+            leaveGroupBtn.addEventListener("click", function () {
+              state.studentSession = null;
+              selectedVideoGroup = "all";
+              saveState();
+              renderStudentGroupPanel();
+              renderVideos();
+              showNotice("Qrupdan çıxdınız.", "ok");
+            });
+          }
+
+          var brandLink = $("brandHomeLink");
+          if (brandLink) {
+            brandLink.addEventListener("click", function (e) {
+              e.preventDefault();
+              switchView("view-home");
+            });
+          }
+
+          var closeNotice = $("btnCloseNotice");
+          if (closeNotice) {
+            closeNotice.addEventListener("click", function () {
+              var b = $("noticeBanner");
+              if (b) b.className = "notice";
+            });
+          }
+
+          document.querySelectorAll(".role-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              applyRole(this.getAttribute("data-role"), true);
+            });
+          });
+          document.querySelectorAll("[data-role-card]").forEach(function (card) {
+            card.addEventListener("click", function () {
+              applyRole(this.getAttribute("data-role-card"), true);
+            });
+          });
+
+          document.querySelectorAll(".nav-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              switchView(this.getAttribute("data-view"));
+            });
+          });
+
+          document.querySelectorAll(".quick-card").forEach(function (card) {
+            card.addEventListener("click", function () {
+              switchView(this.getAttribute("data-go"));
+            });
+          });
+
+          var qInp = $("questionCountInput");
+          if (qInp) {
+            qInp.addEventListener("change", function () {
+              setQuestionCount(this.value, true);
+              recalcAllSheets();
+            });
+          }
+
+          document.querySelectorAll(".preset-q").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              setQuestionCount(Number(this.getAttribute("data-q")), true);
+              recalcAllSheets();
+            });
+          });
+
+          var eqBtn = $("btnEqualSplit");
+          if (eqBtn) {
+            eqBtn.addEventListener("click", function () {
+              var fresh = buildDefaultKey(state.questionCount);
+              for (var i = 0; i < state.questionCount; i++) {
+                state.answerKey[i].points = fresh[i].points;
+              }
+              saveState();
+              renderAnswerKey();
+              recalcAllSheets();
+              showNotice("100 bal " + state.questionCount + " suala bərabər bölündü.", "ok");
+            });
+          }
+
+          var resetKeyBtn = $("btnResetKey");
+          if (resetKeyBtn) {
+            resetKeyBtn.addEventListener("click", function () {
+              state.answerKey = buildDefaultKey(state.questionCount);
+              saveState();
+              renderAnswerKey();
+              recalcAllSheets();
+              showNotice("Cavab açarları sıfırlandı.", "ok");
+            });
+          }
+
+          var omrCont = $("omrSheetContainer");
+          var toggleOmr = $("btnToggleOmrSheet");
+          if (toggleOmr && omrCont) {
+            toggleOmr.addEventListener("click", function () {
+              renderOmrSheet();
+              omrCont.style.display = omrCont.style.display === "none" ? "block" : "none";
+            });
+          }
+          var closeOmr = $("btnCloseOmr");
+          if (closeOmr && omrCont) {
+            closeOmr.addEventListener("click", function () { omrCont.style.display = "none"; });
+          }
+          var printOmr = $("btnPrintOmr");
+          if (printOmr) {
+            printOmr.addEventListener("click", function () { window.print(); });
+          }
+
+          var dz = $("batchDropzone");
+          var fileInp = $("batchFileInput");
+          if (dz && fileInp) {
+            dz.addEventListener("click", function () { fileInp.click(); });
+            dz.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInp.click();
+              }
+            });
+            dz.addEventListener("dragover", function (e) {
+              e.preventDefault();
+              dz.classList.add("dragover");
+            });
+            dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+            dz.addEventListener("drop", function (e) {
+              e.preventDefault();
+              dz.classList.remove("dragover");
+              handleBatchFiles(e.dataTransfer && e.dataTransfer.files);
+            });
+            fileInp.addEventListener("change", function () {
+              handleBatchFiles(this.files);
+              this.value = "";
+            });
+          }
+
+          var apiInp = $("geminiApiKeyInput");
+          if (apiInp) {
+            apiInp.value = state.geminiKey || "";
+            apiInp.addEventListener("change", function () {
+              state.geminiKey = this.value.trim();
+              saveState();
+            });
+          }
+
+          var scanAllBtn = $("btnScanAll");
+          if (scanAllBtn) scanAllBtn.addEventListener("click", scanAllSheets);
+
+          var clearSheetsBtn = $("btnClearSheets");
+          if (clearSheetsBtn) {
+            clearSheetsBtn.addEventListener("click", function () {
+              batchSheets = [];
+              renderBatchSheets();
+              showNotice("Yüklənən vərəqlər təmizləndi.", "ok");
+            });
+          }
+
+          var bulkSaveBtn = $("btnBulkVerifyAndSave");
+          if (bulkSaveBtn) {
+            bulkSaveBtn.addEventListener("click", function () {
+              if (!batchSheets.length) {
+                showNotice("Jurnala yazmaq üçün əvvəl KSQ vərəqi yükləyin.", "warn");
+                return;
+              }
+              var countSaved = batchSheets.length;
+              for (var i = 0; i < batchSheets.length; i++) {
+                saveSheetToJournal(batchSheets[i]);
+              }
+              batchSheets = [];
+              renderBatchSheets();
+              populateJournalGroupFilter();
+              renderJournal();
+              renderHomeStats();
+              showNotice(countSaved + " vərəq təsdiqləndi və jurnala yazıldı.", "ok");
+            });
+          }
+
+          var saveScaleBtn = $("btnSaveScale");
+          if (saveScaleBtn) {
+            saveScaleBtn.addEventListener("click", function () {
+              var g5 = Math.max(1, Math.min(100, Number($("scaleG5") && $("scaleG5").value) || 80));
+              var g4 = Math.max(1, Math.min(100, Number($("scaleG4") && $("scaleG4").value) || 60));
+              var g3 = Math.max(0, Math.min(100, Number($("scaleG3") && $("scaleG3").value) || 30));
+              state.scale = { g5: g5, g4: g4, g3: g3 };
+              saveState();
+              renderJournal();
+              renderBatchSheets();
+              renderHomeStats();
+              showNotice("Qiymətləndirmə şkalası yadda saxlanıldı.", "ok");
+            });
+          }
+
+          var resetScaleBtn = $("btnResetScale");
+          if (resetScaleBtn) {
+            resetScaleBtn.addEventListener("click", function () {
+              state.scale = { g5: 80, g4: 60, g3: 30 };
+              saveState();
+              renderScale();
+              renderJournal();
+              renderHomeStats();
+              showNotice("Standart şkala (80 / 60 / 30%) bərpa edildi.", "ok");
+            });
+          }
+
+          var addRowBtn = $("btnAddJournalRow");
+          if (addRowBtn) {
+            addRowBtn.addEventListener("click", function () {
+              var maxPts = state.answerKey.reduce(function (sum, k) { return sum + (Number(k.points) || 0); }, 0);
+              var activeGroup = getActiveTeacherGroup();
+              state.journal.unshift({
+                id: "j_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                name: "Yeni Şagird",
+                groupCode: activeGroup ? activeGroup.code : "—",
+                teacherName: state.teacherName || "",
+                date: todayAz(),
+                questions: state.questionCount,
+                earned: 0,
+                maxPts: maxPts,
+                pctText: maxPts > 0 ? "0%" : "—",
+                grade: maxPts > 0 ? "2" : "—"
+              });
+              saveState();
+              populateJournalGroupFilter();
+              renderJournal();
+              renderHomeStats();
+              showNotice("Yeni sətir əlavə edildi.", "ok");
+            });
+          }
+
+          var exportCsvBtn = $("btnExportJournalCsv");
+          if (exportCsvBtn) {
+            exportCsvBtn.addEventListener("click", exportJournalCsv);
+          }
+
+          var resetJournalBtn = $("btnResetJournal");
+          if (resetJournalBtn) {
+            resetJournalBtn.addEventListener("click", function () {
+              state.journal = [];
+              selectedJournalGroup = "all";
+              saveState();
+              populateJournalGroupFilter();
+              renderJournal();
+              renderHomeStats();
+              showNotice("Jurnal sıfırlandı.", "ok");
+            });
+          }
+
+          var journalFilter = $("journalGroupFilter");
+          if (journalFilter) {
+            journalFilter.addEventListener("change", function () {
+              selectedJournalGroup = this.value || "all";
+              renderJournal();
+            });
+          }
+
+          var resetQuizBtn = $("btnResetSelfQuiz");
+          if (resetQuizBtn) {
+            resetQuizBtn.addEventListener("click", function () {
+              studentQuizAnswers = {};
+              renderStudentQuiz();
+            });
+          }
+
+          var groupFilter = $("videoGroupFilter");
+          if (groupFilter) {
+            groupFilter.addEventListener("change", function () {
+              selectedVideoGroup = this.value || "all";
+              renderVideos();
+            });
+          }
+        } catch (err) {
+          console.error("bindEvents error:", err);
+        }
+      }
+
+      window.addEventListener("error", function (event) {
+        console.warn("Runtime error caught:", event && event.message);
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        console.warn("Unhandled rejection caught:", event && event.reason);
+      });
+
+      function init() {
+        try {
+          loadState();
+          renderAll();
+          bindEvents();
+          setQuestionCount(state.questionCount, true);
+          applyRole(state.role, false);
+          switchView("view-home");
+        } catch (err) {
+          console.error("Init error:", err);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
